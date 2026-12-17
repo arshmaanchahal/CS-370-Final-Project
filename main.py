@@ -61,7 +61,7 @@ def coordinator(task, world, algo="astar", known=False, budget=checker.BUDGET):
         world:  the HouseWorld to act in.
         algo:   "astar" or "lcfs".
         known:  True tells the agent where the object and key are (no searching).
-        budget: soft step budget (S3); the run continues past it and logs the overrun.
+        budget: soft step budget (S2); the run continues past it and logs the overrun.
 
     Returns:
         (result, log, steps, total_cost)
@@ -155,7 +155,7 @@ def coordinator(task, world, algo="astar", known=False, budget=checker.BUDGET):
         if not valid:                            # hard constraints only (H1-H4)
             log.append(f"CHECK invalid: {violations}")
             return "FAILED", log, steps, total
-        for w in warnings:                       # soft budget (S3): warn, keep going
+        for w in warnings:                       # soft budget (S2): warn, keep going
             log.append(f"CHECK warning: {w}")
 
         # ---- 4. Execute one command at a time ---------------------------------------
@@ -201,7 +201,7 @@ def main():
                     help="private room whose door is locked: Bedroom, Bathroom, Guest Room or Study")
     ap.add_argument("--algo", choices=planner.SEARCHERS, default="astar")
     ap.add_argument("--known", action="store_true", help="tell the agent where the object and key are")
-    ap.add_argument("--budget", type=int, default=checker.BUDGET, help="soft step budget (S3)")
+    ap.add_argument("--budget", type=int, default=checker.BUDGET, help="soft step budget (S2)")
     args = ap.parse_args()
     if not args.request:
         # No request on the command line: ask for it, and read any options typed

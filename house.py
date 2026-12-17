@@ -60,7 +60,7 @@ State = namedtuple("State", "agent_room obj_loc obj_clean cabinet_open key_loc l
 
 # Where each task's object must end up: the mug goes to the Kitchen cabinet,
 # the book goes to the desk in the Study.
-TARGET = {"mug": "Kitchen", "book": "Study"}
+TARGET_ROOM = {"mug": "Kitchen", "book": "Study"}
 
 
 class Violation(Exception):
@@ -185,7 +185,7 @@ def candidate_actions(s, task):
 
 
 def is_goal(s, task):
-    """Goal test.
+    """Checks if chore is finished.
     Mug task: the mug is clean AND in the cabinet. Book task: the book is on the desk."""
     if task == "mug":
         return s.obj_clean and s.obj_loc == "cabinet"
@@ -220,7 +220,7 @@ def heuristic(s, task):
     Consistent: one action never lowers H by more than that action's cost.
     Example: from the mug task's start state, H = 2+1+1+1 + (2+2) = 9.
     """
-    target = TARGET[task]
+    target = TARGET_ROOM[task]
     done = s.obj_loc in ("cabinet", "desk")       # object already delivered
     remaining = 0
     if task == "mug":

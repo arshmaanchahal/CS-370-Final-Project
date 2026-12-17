@@ -23,12 +23,14 @@ class HouseChore(Search_problem):
     Two kinds of goal:
       * goal_room=None -> the full chore (mug clean in the cabinet / book on the desk).
       * goal_room=r    -> a trip that ends in room r. Used while searching for the
-                          mug or the key; the trip may include fetching the key and
+                          mug/book or the key; the trip may include fetching the key and
                           unlocking a door if r is behind a known lock.
     """
     def __init__(self, start, task, costs=house.COSTS, go_cost=None, goal_room=None):
-        """start: the State to plan from (the agent's belief).
-        task: "mug" or "book". costs/go_cost: cost overrides used by test T7."""
+        """
+        start: the State to plan from (the agent's belief).
+        task: "mug" or "book". 
+        costs/go_cost: cost overrides used by test T7."""
         self.start, self.task, self.costs, self.go_cost = start, task, costs, go_cost
         self.goal_room = goal_room
 

@@ -75,7 +75,7 @@ def t4b_locked_door_replan():
 def t5_checker():
     """T5 Constraint violations: the Checker catches a put into a closed cabinet
     (H2) and a second take with full hands (H1), at the right step numbers.
-    A legal but 42-command plan is only warned about (soft budget S3)."""
+    A legal but 42-command plan is only warned about (soft budget S2)."""
     closed = [("go", "Hallway"), ("go", "Living Room"), ("take", "obj"), ("go", "Hallway"),
               ("go", "Kitchen"), ("clean",), ("put", "cabinet")]
     ok, v, _, _ = checker.validate(MUG_START, closed, "mug")
@@ -86,7 +86,7 @@ def t5_checker():
     long_walk = [("go", "Hallway"), ("go", "Kitchen")] * 21            # 42 legal commands
     ok, v, score, w = checker.validate(MUG_START, long_walk, "mug")
     assert ok and not v and w and score == 42 + 2, (v, score, w)        # soft: warned, +2 penalty
-    print("T5 pass: H2 (closed cabinet) and H1 (two takes) caught; 42 commands only warned (S3)")
+    print("T5 pass: H2 (closed cabinet) and H1 (two takes) caught; 42 commands only warned (S2)")
 
 
 def t6_astar_vs_lcfs():
@@ -136,13 +136,13 @@ def t_decision():
 
 
 def t_soft_budget():
-    """S3 Soft budget: with a budget of only 10 the run still finishes with
+    """S2 Soft budget: with a budget of only 10 the run still finishes with
     SUCCESS; the overrun is logged as a warning, not treated as a failure."""
     world = HouseWorld("mug", "Study", "Garage", ["Study"])
     result, log, steps, _ = coordinator("mug", world, budget=10)
     assert result == "SUCCESS" and steps > 10, (result, steps)
-    assert any(l.startswith("CHECK warning: S3") for l in log) and "over the soft budget" in log[-1]
-    print(f"S3 pass: budget 10, run continued to SUCCESS in {steps} commands with warnings")
+    assert any(l.startswith("CHECK warning: S2") for l in log) and "over the soft budget" in log[-1]
+    print(f"S2 pass: budget 10, run continued to SUCCESS in {steps} commands with warnings")
 
 
 if __name__ == "__main__":
