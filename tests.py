@@ -1,6 +1,9 @@
 """Each function is one test. It uses plain asserts: an AssertionError means the
 test failed, and the assert's second value shows what went wrong.
 """
+import os, sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "src"))
+
 import itertools
 import house, planner, checker, decision
 from house import State
