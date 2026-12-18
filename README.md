@@ -1,6 +1,7 @@
-# HomeBot: household cleaning agent
+# HomeBot: Household Cleaning Agent 
+## by Arshmaan Chahal and Jonathan Castronovo
 
-CS-370 final project (JC and AC). HomeBot does one chore per run in a ten-room house. It does not know which doors are locked or where the key is, and for the mug chore it also does not know where the mug is. It searches for what it needs, plans with A* or LCFS, checks each plan against the house rules, and replans when something surprises it.
+HomeBot does one chore per run in a ten-room house. It does not know which doors are locked or where the key is, and for the mug chore it also does not know where the mug is. It searches for what it needs, plans with A* or LCFS, checks each plan against the house rules, and replans when something surprises it.
 
 ## Requirements
 
